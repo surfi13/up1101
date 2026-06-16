@@ -1,0 +1,72 @@
+﻿<Window x:Class="up1.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="ReHub" Height="500" Width="900"
+        WindowStartupLocation="CenterScreen"
+        Background="#1E1E1E"
+        Icon="Resources/app_icon.ico">
+    
+
+    <Grid Margin="0">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Border Grid.Row="0" Background="#F2891C" Height="60" 
+                HorizontalAlignment="Stretch" Margin="-15,0,-15,0"
+                CornerRadius="0,0,10,10">
+            <TextBlock Text="Программы реабилитации" 
+                       FontSize="28" FontWeight="Bold" 
+                       HorizontalAlignment="Center" 
+                       VerticalAlignment="Center"
+                       Foreground="#2E2E2E"/>
+        </Border>
+
+        <TabControl Grid.Row="1" Margin="0,15,0,15" 
+                    x:Name="MainTabControl"
+                    SelectionChanged="TabControl_SelectionChanged">
+            <TabItem x:Name="TabDoctors" Header="Врачи"/>
+            <TabItem x:Name="TabPatients" Header="Пациенты"/>
+            <TabItem x:Name="TabPrograms" Header="Программы"/>
+            <TabItem x:Name="TabScales" Header="Шкалы"/>
+            <TabItem x:Name="TabRehabilitations" Header="Реабилитации"/>
+            <TabItem x:Name="TabScores" Header="Оценки"/>
+            <TabItem x:Name="TabSummary" Header="Сводка_Эфективности"/>
+            <TabItem x:Name="TabUsers" Header="Пользователи"/>
+        </TabControl>
+
+        <DataGrid Grid.Row="1" 
+                  x:Name="MainDataGrid"
+                  AutoGenerateColumns="True"
+                  Margin="0,43,0,15" Grid.RowSpan="3"/>
+
+        <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Center">
+            <Button x:Name="AddButton" Width="120" Height="35" Margin="5" Background="#F2891C"
+                    Foreground="#2E2E2E" FontWeight="Bold" Cursor="Hand" Click="AddButton_Click">
+                <StackPanel Orientation="Horizontal">
+                    <Image Source="Resources\add.png" Width="16" Height="16" Margin="0,0,8,0"/>
+                    <TextBlock Text="Добавить"/>
+                </StackPanel>
+            </Button>
+
+            <Button x:Name="DeleteButton" Width="120" Height="35" Margin="5" Background="#F2891C"
+                    Foreground="#2E2E2E" FontWeight="Bold" Cursor="Hand" Click="DeleteButton_Click">
+                <StackPanel Orientation="Horizontal">
+                    <Image Source="Resources/delete.png" Width="16" Height="16" Margin="0,0,8,0"/>
+                    <TextBlock Text="Удалить"/>
+                </StackPanel>
+            </Button>
+
+            <Button x:Name="EditButton" Width="120" Height="35" Margin="5" Background="#F2891C" 
+                    Foreground="#2E2E2E" FontWeight="Bold" Cursor="Hand" Click="EditButton_Click">
+                <StackPanel Orientation="Horizontal">
+                    <Image Source="Resources/edit.png" Width="16" Height="16" Margin="0,0,8,0"/>
+                    <TextBlock Text="Редактировать"/>
+                </StackPanel>
+            </Button>
+        </StackPanel>
+    </Grid>
+</Window>
